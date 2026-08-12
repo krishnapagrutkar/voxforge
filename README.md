@@ -1,201 +1,719 @@
-<h1>VoxForge</h1>
+# VoxForge — AI Voice Studio
 
-<p>VoxForge — an AI-driven expressive text-to-speech and voice studio.</p>
+<img width="1672" height="941" alt="Fox" src="https://github.com/user-attachments/assets/347bafd0-30fc-4547-a6e4-5d7e92bdf858" />
 
-<p>Powerful TTS, instant zero-shot voice cloning, and a developer-friendly platform built with Next.js and Chatterbox TTS.</p>
-
-<br />
-
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy)
-
-<br />
-
-<p>
-   <a href="https://cwa.run/clerk"><img src="https://img.shields.io/badge/Clerk-6C47FF?style=for-the-badge&logo=clerk&logoColor=white" alt="Clerk" /></a>&nbsp;
-   <a href="https://cwa.run/polar"><img src="https://img.shields.io/badge/Polar-000000?style=for-the-badge&logo=polar&logoColor=white" alt="Polar" /></a>&nbsp;
-   <a href="https://cwa.run/railway"><img src="https://img.shields.io/badge/Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" alt="Railway" /></a>&nbsp;
-   <a href="https://cwa.run/sentry"><img src="https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white" alt="Sentry" /></a>&nbsp;
-   <a href="https://cwa.run/prisma"><img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" /></a>
+<p align="center">
+  <strong>Expressive Text-to-Speech & Zero-Shot Voice Cloning</strong>
 </p>
 
-</div>
+<p align="center">
+  Generate natural, expressive speech and create voice replicas from short audio samples using AI.
+</p>
 
-<br />
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Chatterbox%20TTS-6C47FF?style=for-the-badge" alt="Chatterbox TTS" />
+  <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+  <img src="https://img.shields.io/badge/Clerk-6C47FF?style=for-the-badge&logo=clerk&logoColor=white" alt="Clerk" />
+  <img src="https://img.shields.io/badge/Cloudflare%20R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare R2" />
+  <img src="https://img.shields.io/badge/Modal-000000?style=for-the-badge" alt="Modal" />
+</p>
 
-## About
+<p align="center">
+  <a href="https://railway.com/deploy">
+    <img src="https://railway.com/button.svg" alt="Deploy on Railway" />
+  </a>
+</p>
 
-VoxForge is a developer-focused platform for generating expressive speech and creating voice replicas from short audio samples. It combines a modern Next.js frontend with a scalable backend for TTS inference, storage, and billing integrations.
+---
 
-This repository is a polished, deployable project showcasing production-ready patterns for authentication, multi-tenant data separation, usage metering, and GPU-backed inference.
+## Overview
 
-## Features
+**VoxForge** is an AI-powered voice studio for generating expressive speech and creating voice replicas from short audio samples.
 
-- **Text-to-Speech**  - Generate speech from text with adjustable creativity, variety, expression, and flow parameters
-- **Zero-Shot Voice Cloning**  - Upload or record a voice sample (10s minimum) and clone it instantly  - no fine-tuning required
-- **20 Built-in Voices**  - Pre-seeded system voices across 12 categories and 5 locales
-- **Waveform Audio Player**  - WaveSurfer.js visualization with seek, play/pause, and download
-- **Multi-Tenant**  - Team-based access via Clerk Organizations with full data isolation
-- **Usage-Based Billing**  - Pay-as-you-go character metering with configurable pricing via Polar products and meters
-- **Generation History**  - Browse and replay past generations with preserved voice metadata
-- **Fully Responsive**  - Mobile-first with bottom drawers, compact controls, and adaptive layouts
+The platform combines a modern **Next.js** application with GPU-backed **Chatterbox TTS** inference to provide high-quality text-to-speech and zero-shot voice cloning.
 
-## Getting Started
+VoxForge is designed with production-ready application patterns including authentication, multi-tenant organizations, usage-based billing, cloud audio storage, generation history, and serverless GPU inference.
 
-### Prerequisites
+---
 
-- Node.js **20.9** or later
-- [Prisma Postgres](https://cwa.run/prisma) database
-- [Clerk](https://cwa.run/clerk) account (with Organizations enabled)
-- [Cloudflare R2](https://cwa.run/cloudflare-r2) bucket
-- [Modal](https://cwa.run/modal) account (for GPU-hosted TTS)
-- [Polar](https://cwa.run/polar) account (for billing)
+## ✨ Features
 
-### 1. Clone and install
+### 🎙️ Text-to-Speech
+
+Generate expressive speech from text with configurable generation parameters.
+
+* Adjustable creativity
+* Voice variety controls
+* Expression controls
+* Flow controls
+* High-quality AI-generated speech
+* Audio playback and download
+
+### 🧬 Zero-Shot Voice Cloning
+
+Create a voice replica from a short reference recording.
+
+* Upload a voice sample
+* Record a voice sample
+* Minimum 10-second reference audio
+* No model fine-tuning required
+* Generate speech using the cloned voice
+
+### 🎤 Voice Library
+
+VoxForge includes a collection of built-in voices.
+
+* 20 pre-seeded voices
+* 12 voice categories
+* 5 locales
+* Reusable system voices
+* Custom voice creation
+
+### 🎧 Audio Player
+
+Generated audio can be previewed directly inside the application.
+
+* Waveform visualization
+* Play / pause
+* Audio seeking
+* Download
+* Generation metadata
+
+### 🏢 Multi-Tenant Architecture
+
+Team-based access is implemented using Clerk Organizations.
+
+* Organization-based workspaces
+* User authentication
+* Protected routes
+* Data isolation
+* Team-level access control
+
+### 💳 Usage-Based Billing
+
+VoxForge supports usage-based billing through Polar.
+
+* Character-based TTS metering
+* Voice creation metering
+* Configurable pricing
+* Subscription support
+* Usage tracking
+
+### 🕘 Generation History
+
+Keep track of previously generated content.
+
+* Browse past generations
+* Replay generated audio
+* Preserve voice metadata
+* Access previous TTS results
+
+### 📱 Responsive Interface
+
+The application is designed for desktop and mobile experiences.
+
+* Responsive dashboard
+* Mobile-first controls
+* Adaptive layouts
+* Compact voice controls
+* Bottom-sheet interactions
+
+---
+
+## 🏗️ Architecture
+
+```text
+                         ┌──────────────────────┐
+                         │      VoxForge UI     │
+                         │      Next.js         │
+                         └──────────┬───────────┘
+                                    │
+             ┌──────────────────────┼──────────────────────┐
+             │                      │                      │
+             ▼                      ▼                      ▼
+      ┌─────────────┐       ┌─────────────┐       ┌─────────────┐
+      │    Clerk    │       │   Prisma    │       │    Polar    │
+      │    Auth     │       │ PostgreSQL  │       │   Billing   │
+      └─────────────┘       └──────┬──────┘       └─────────────┘
+                                    │
+                                    ▼
+                             ┌─────────────┐
+                             │   tRPC API  │
+                             └──────┬──────┘
+                                    │
+                    ┌───────────────┼───────────────┐
+                    │               │               │
+                    ▼               ▼               ▼
+             ┌────────────┐  ┌────────────┐  ┌────────────┐
+             │ Cloudflare │  │ Chatterbox │  │ Generation │
+             │     R2     │  │    TTS     │  │   History  │
+             │   Storage  │  │   Engine   │  │            │
+             └────────────┘  └──────┬─────┘  └────────────┘
+                                    │
+                                    ▼
+                             ┌─────────────┐
+                             │ Modal GPU   │
+                             │ NVIDIA A10G │
+                             └─────────────┘
+```
+
+---
+
+## 🔄 How It Works
+
+### 1. Enter Text
+
+The user enters the text they want to convert into speech.
+
+### 2. Select a Voice
+
+The user can choose from built-in voices or create a custom voice using a short audio sample.
+
+### 3. Configure Generation
+
+TTS parameters can be adjusted to control the characteristics of the generated speech.
+
+### 4. Generate Audio
+
+The application sends the request to the Chatterbox TTS inference service running on Modal.
+
+### 5. Store Audio
+
+Generated audio and voice reference files are stored using Cloudflare R2.
+
+### 6. Play & Download
+
+The generated result is displayed through the waveform audio player and can be downloaded.
+
+### 7. Track Usage
+
+Generation usage is recorded for billing and account-level usage tracking.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category            | Technology        |
+| ------------------- | ----------------- |
+| Framework           | Next.js           |
+| Frontend            | React             |
+| Language            | TypeScript        |
+| Styling             | Tailwind CSS      |
+| UI                  | shadcn/ui         |
+| API                 | tRPC              |
+| Database            | PostgreSQL        |
+| ORM                 | Prisma            |
+| Authentication      | Clerk             |
+| Billing             | Polar             |
+| Object Storage      | Cloudflare R2     |
+| TTS Engine          | Chatterbox TTS    |
+| GPU Infrastructure  | Modal             |
+| Audio Visualization | WaveSurfer.js     |
+| Deployment          | Railway / Node.js |
+
+---
+
+## 📂 Project Structure
+
+```text
+src/
+├── app/
+│   ├── (dashboard)/
+│   │   ├── home/
+│   │   ├── text-to-speech/
+│   │   └── voices/
+│   │
+│   ├── api/
+│   │   └── ...
+│   │
+│   ├── sign-in/
+│   └── sign-up/
+│
+├── components/
+│   ├── ui/
+│   └── ...
+│
+├── features/
+│   ├── dashboard/
+│   │   └── ...
+│   │
+│   ├── text-to-speech/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── ...
+│   │
+│   ├── voices/
+│   │   ├── components/
+│   │   └── ...
+│   │
+│   └── billing/
+│
+├── hooks/
+│
+├── lib/
+│   ├── db/
+│   ├── r2/
+│   ├── polar/
+│   ├── env/
+│   └── chatterbox/
+│
+├── trpc/
+│   ├── routers/
+│   ├── client/
+│   └── server/
+│
+├── generated/
+│   └── prisma/
+│
+└── types/
+```
+
+---
+
+# 🚀 Getting Started
+
+## Prerequisites
+
+Make sure you have:
+
+* Node.js **20.9+**
+* npm or pnpm
+* PostgreSQL database
+* Clerk account
+* Cloudflare R2 bucket
+* Modal account
+* Polar account
+
+---
+
+## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/code-with-antonio/resonance.git
-cd resonance
+git clone https://github.com/your-username/voxforge.git
+
+cd voxforge
+```
+
+---
+
+## 2. Install Dependencies
+
+```bash
 npm install
 ```
 
-### 2. Configure environment
+---
+
+## 3. Configure Environment Variables
+
+Create your environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Fill in the blank values in `.env`. Sensible defaults (Clerk routes, Polar meter names, `APP_URL`, etc.) are pre-filled.
+Configure the required credentials:
 
-### 3. Set up Polar billing
+```env
+# Application
+APP_URL=
 
-In your [Polar](https://cwa.run/polar) dashboard, create two **meters** under **Meters**:
+# Clerk
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
 
-1. **Voice Creation** meter
-   - Filter: Name equals `voice_creation`
-   - Aggregation: **Count**
+# Database
+DATABASE_URL=
 
-2. **Text-to-Speech Characters** meter
-   - Filter: Name equals `tts_generation`
-   - Aggregation: **Sum** over `characters`
+# Cloudflare R2
+R2_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_BUCKET_NAME=
 
-Then create a new **product** with **Recurring subscription** pricing. Under **Price Type**, add two metered prices:
+# Chatterbox
+CHATTERBOX_API_URL=
+CHATTERBOX_API_KEY=
 
-1. Click **Add metered price** and select the **Text-to-Speech Characters** meter
-   - Set the **Amount per unit** (price per character, e.g. `$0.003`)
-   - Optionally set a **Cap amount** (e.g. `$100`)
+# Polar
+POLAR_ACCESS_TOKEN=
+POLAR_PRODUCT_ID=
 
-2. Click **Add metered price** again and select the **Voice Creation** meter
-   - Set the **Amount per unit** (price per voice generation, e.g. `$0.25`)
-   - Optionally set a **Cap amount** (e.g. `$100`)
+# Polar Meters
+POLAR_METER_VOICE_CREATION=
+POLAR_METER_TTS_GENERATION=
 
-With only metered prices, the subscription starts at **$0/month** and scales with usage. If you want a baseline subscription fee (e.g. $20/month), add a third price to the same product — select a **fixed price** instead of a metered price. This requires no code changes since fixed prices are handled entirely by Polar.
+# Optional
+SENTRY_DSN=
+```
 
-Ensure **Allow multiple subscriptions** is turned **off** under **Settings > Billing** (this is the Polar default).
+---
 
-Copy the product ID into `POLAR_PRODUCT_ID`. The meter filter names and aggregation property must match the `POLAR_METER_*` env variables.
+## 4. Set Up the Database
 
-### 4. Set up the database
+Run the Prisma migrations:
 
 ```bash
 npx prisma migrate deploy
 ```
 
-### 5. Deploy the TTS engine
+For local development, you can also use:
 
-The included `chatterbox_tts.py` is adapted from [Modal's official Chatterbox TTS example](https://cwa.run/modal-tts), modified to read voice reference audio directly from your R2 bucket instead of a Modal Volume.
-
-Before deploying, update `chatterbox_tts.py` with your R2 credentials:
-
-```python
-R2_BUCKET_NAME = "<your-r2-bucket-name-here>"
-R2_ACCOUNT_ID = "<your-r2-account-id-here>"
+```bash
+npx prisma generate
 ```
 
-Then create the required secrets in your [Modal dashboard](https://cwa.run/modal-secrets):
+---
 
-| Secret Name | Keys | Description |
-|-------------|------|-------------|
-| `cloudflare-r2` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | R2 API credentials (used for bucket mount) |
-| `chatterbox-api-key` | `CHATTERBOX_API_KEY` | API key to protect the endpoint (use any strong random string) |
-| `hf-token` | `HF_TOKEN` | Hugging Face token (for downloading the Chatterbox model weights) |
+# 🎙️ Deploy the Chatterbox TTS Engine
 
-Deploy to Modal:
+VoxForge uses **Chatterbox TTS** for speech generation and zero-shot voice cloning.
+
+The included `chatterbox_tts.py` service is designed to run on a serverless GPU through Modal.
+
+### Configure R2
+
+Update the TTS service with your R2 configuration:
+
+```python
+R2_BUCKET_NAME = "<your-r2-bucket-name>"
+R2_ACCOUNT_ID = "<your-r2-account-id>"
+```
+
+### Configure Modal Secrets
+
+Create the following secrets:
+
+| Secret               | Keys                                         | Purpose            |
+| -------------------- | -------------------------------------------- | ------------------ |
+| `cloudflare-r2`      | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | R2 access          |
+| `chatterbox-api-key` | `CHATTERBOX_API_KEY`                         | API authentication |
+| `hf-token`           | `HF_TOKEN`                                   | Model access       |
+
+### Deploy
 
 ```bash
 modal deploy chatterbox_tts.py
 ```
 
-This deploys Chatterbox TTS to a serverless NVIDIA A10G GPU on Modal. The container mounts your R2 bucket read-only for direct access to voice reference audio. Use the resulting Modal URL as `CHATTERBOX_API_URL` in your `.env.local`.
+The service runs Chatterbox TTS on a serverless NVIDIA A10G GPU.
 
-> **Note:** The first request after a period of inactivity may take longer due to cold starts as Modal provisions the GPU container.
+After deployment, configure the generated endpoint:
 
-Once deployed, generate the type-safe Chatterbox client from the OpenAPI spec:
+```env
+CHATTERBOX_API_URL=
+```
+
+and:
+
+```env
+CHATTERBOX_API_KEY=
+```
+
+---
+
+## 🔄 Generate the Chatterbox Client
+
+After deploying the TTS service:
 
 ```bash
 npm run sync-api
 ```
 
-### 6. Seed voices
+This generates the type-safe client from the Chatterbox OpenAPI specification.
+
+---
+
+# 🎤 Seed Built-in Voices
+
+VoxForge includes 20 built-in voices.
+
+Run:
 
 ```bash
 npx prisma db seed
 ```
 
-Seeds 20 built-in voices to the database and R2. The system voice WAV files are included in the repository and originate from [Modal's voice sample pack](https://modal-cdn.com/blog/audio/chatterbox-tts-voices.zip).
+This seeds:
 
-### 7. Run
+* Voice metadata
+* Voice categories
+* Locale information
+* System voice references
+
+Voice audio files are stored in Cloudflare R2.
+
+---
+
+# 💳 Configure Polar Billing
+
+VoxForge uses Polar for usage-based billing.
+
+Create the following meters.
+
+### Voice Creation
+
+```text
+Name: voice_creation
+Aggregation: Count
+```
+
+### Text-to-Speech Characters
+
+```text
+Name: tts_generation
+Aggregation: Sum
+Property: characters
+```
+
+Create a Polar product and attach the required metered prices.
+
+Example:
+
+```text
+TTS Characters
+$0.003 / character
+
+Voice Creation
+$0.25 / generation
+```
+
+The exact pricing can be configured according to your deployment requirements.
+
+Set the product ID:
+
+```env
+POLAR_PRODUCT_ID=
+```
+
+Make sure the meter names match the configured `POLAR_METER_*` environment variables.
+
+---
+
+# ▶️ Run Locally
+
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open:
 
-## Self-Hosting
-
-Resonance is designed to be self-hosted. You'll need:
-
-1. **A PostgreSQL database**  - [Prisma Postgres](https://cwa.run/prisma) (recommended), or any managed Postgres
-2. **Cloudflare R2**  - For audio storage (S3-compatible, generous free tier)
-3. **Modal**  - For serverless GPU inference (pay-per-second billing)
-4. **Clerk**  - For authentication and multi-tenancy
-5. **Polar**  - For metered billing (use sandbox mode with card `4242 4242 4242 4242` for testing)
-
-Deploy the Next.js app to any Node.js host (Railway, Docker, etc.).
-
-## Project Structure
-
-```
-src/
-├── app/                        # Next.js App Router
-│   ├── (dashboard)/            # Protected routes (home, TTS, voices)
-│   ├── api/                    # Audio proxy routes + tRPC handler
-│   ├── sign-in/                # Clerk auth pages
-│   └── sign-up/
-├── components/                 # Shared UI components (shadcn/ui + custom)
-├── features/
-│   ├── dashboard/              # Home page, quick actions
-│   ├── text-to-speech/         # TTS form, audio player, settings, history
-│   ├── voices/                 # Voice library, creation, recording
-│   └── billing/                # Usage display, checkout
-├── hooks/                      # App-wide hooks
-├── lib/                        # Core: db, r2, polar, env, chatterbox client
-├── trpc/                       # tRPC routers, client, server helpers
-├── generated/                  # Prisma client
-└── types/                      # Generated API types
+```text
+http://localhost:3000
 ```
 
-## Scripts
+---
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run lint` | Lint with ESLint |
-| `npm run sync-api` | Regenerate Chatterbox API types from OpenAPI spec |
+# ☁️ Self-Hosting
 
-## Acknowledgements
+VoxForge is designed to be self-hosted.
 
-- [Chatterbox TTS](https://github.com/resemble-ai/chatterbox) by Resemble AI - the open-source zero-shot voice cloning model powering speech generation
-- [Modal](https://cwa.run/modal-tts) - serverless GPU deployment example and [voice sample pack](https://modal-cdn.com/blog/audio/chatterbox-tts-voices.zip)
+You will need:
+
+### Database
+
+A PostgreSQL database for application data.
+
+Recommended:
+
+* Prisma Postgres
+* Neon
+* Supabase
+* Any managed PostgreSQL provider
+
+### Storage
+
+Cloudflare R2 is used for:
+
+* Voice reference recordings
+* Generated audio
+* System voice files
+
+### GPU Inference
+
+Modal provides serverless GPU infrastructure for Chatterbox TTS.
+
+### Authentication
+
+Clerk provides:
+
+* Authentication
+* Organizations
+* Protected routes
+* Multi-tenant access
+
+### Billing
+
+Polar provides usage-based billing and metering.
+
+### Application Hosting
+
+The Next.js application can be deployed to:
+
+* Railway
+* Docker
+* Any compatible Node.js hosting provider
+
+---
+
+# ⚡ Development Workflow
+
+```text
+User
+  │
+  ▼
+VoxForge Dashboard
+  │
+  ├── Select Voice
+  │
+  ├── Enter Text
+  │
+  └── Configure TTS
+  │
+  ▼
+Next.js / tRPC
+  │
+  ▼
+Chatterbox TTS API
+  │
+  ▼
+Modal GPU
+  │
+  ▼
+Generated Audio
+  │
+  ▼
+Cloudflare R2
+  │
+  ▼
+Waveform Player
+  │
+  ▼
+Playback / Download
+```
+
+---
+
+# 📊 Usage & Billing
+
+VoxForge tracks usage at the generation level.
+
+Two primary usage metrics are supported:
+
+| Metric         | Description                           |
+| -------------- | ------------------------------------- |
+| TTS Characters | Number of characters processed        |
+| Voice Creation | Number of voice generation operations |
+
+These metrics can be connected to Polar metered billing.
+
+---
+
+# 🔐 Security & Multi-Tenancy
+
+VoxForge is designed around isolated user and organization data.
+
+Authentication is handled through Clerk.
+
+The application separates:
+
+* Users
+* Organizations
+* Voice data
+* Audio generations
+* Billing usage
+* Generation history
+
+Sensitive credentials are stored through environment variables and service-level secrets.
+
+---
+
+# 📜 Available Scripts
+
+| Command            | Description                      |
+| ------------------ | -------------------------------- |
+| `npm run dev`      | Start the development server     |
+| `npm run build`    | Build the production application |
+| `npm run start`    | Start the production server      |
+| `npm run lint`     | Run ESLint                       |
+| `npm run sync-api` | Generate Chatterbox API types    |
+
+---
+
+# 🧩 Core Components
+
+### Text-to-Speech
+
+Converts written text into expressive AI-generated speech.
+
+### Voice Cloning
+
+Creates a voice replica from a short reference recording using zero-shot voice cloning.
+
+### Voice Library
+
+Provides built-in voices organized by category and locale.
+
+### Audio Storage
+
+Cloudflare R2 stores voice references and generated audio.
+
+### GPU Inference
+
+Modal hosts the Chatterbox inference engine on NVIDIA GPUs.
+
+### Authentication
+
+Clerk manages users, organizations, and protected application routes.
+
+### Billing
+
+Polar manages usage-based billing and metering.
+
+### Database
+
+Prisma provides type-safe database access to PostgreSQL.
+
+---
+
+# 🧭 Project Goals
+
+VoxForge aims to provide a complete developer-friendly voice platform where users can:
+
+* Generate expressive speech
+* Create custom voice replicas
+* Manage voices
+* Store generated audio
+* Replay previous generations
+* Track usage
+* Manage team workspaces
+* Scale GPU inference independently
+
+The architecture is designed to separate the application layer, data layer, storage layer, billing system, and AI inference infrastructure.
+
+---
+
+# 🙏 Acknowledgements
+
+VoxForge is powered by open-source and developer-focused technologies.
+
+* **Chatterbox TTS** by Resemble AI — the speech synthesis and zero-shot voice cloning model.
+* **Modal** — serverless GPU infrastructure used for TTS inference.
+* **Next.js** — application framework.
+* **Prisma** — database ORM.
+* **Clerk** — authentication and organizations.
+* **Polar** — usage-based billing.
+* **Cloudflare R2** — object storage.
+* **WaveSurfer.js** — audio waveform visualization.
+
+---
+
+# 📄 License
+
+This project is intended for educational and development purposes.
+
+Please review the repository license before deploying or using the project in production.
+
