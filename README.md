@@ -1,10 +1,3 @@
-<div align="center">
-
-<img src="https://33uee5uclf.ufs.sh/f/fa600f97-6cf2-4759-8641-3093d13591bf-6rrk6b.png" alt="VoxForge" width="720" />
-
-<br />
-<br />
-
 <h1>VoxForge</h1>
 
 <p>VoxForge — an AI-driven expressive text-to-speech and voice studio.</p>
